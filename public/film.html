@@ -1,0 +1,96 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Movie Tracker — Movie Details</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700;800&display=swap" rel="stylesheet">
+  <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body class="min-h-screen">
+
+  <!-- Navbar -->
+  <header>
+    <div class="header-container">
+      <a href="index.html" class="brand-link">
+        <span class="brand-icon">
+          <i class="fa-solid fa-film" aria-hidden="true"></i>
+        </span>
+        <span class="brand-text">Movie Tracker</span>
+      </a>
+       <span class="visually-hidden">Navigate to the movie details page</span>
+      <nav>
+        <a href="index.html" class="nav-btn">Home</a>
+        <a href="watchlist.html" class="nav-btn">Watchlist</a>
+        <a href="watched.html" class="nav-btn">Watched</a>
+      </nav>
+    </div>
+  </header>
+
+  <!-- Movie Details -->
+  <main>
+    <div class="back-btn-container">
+      <button onclick="history.back()" class="back-btn">
+   <i class="fa-solid fa-arrow-left" aria-hidden="true"></i>
+    Back
+    <span class="visually-hidden">Go back to the previous page</span>
+    </button>
+    </div>
+    
+    <section id="movieDetails" class="details-container" aria-live="polite">
+        <!-- Details will be dynamically loaded here -->
+    </section>
+  </main>
+   <footer aria-label="Page Footer">
+        <p>&copy; 2025 Movie Tracker. All rights reserved.</p>
+    </footer>
+
+  <!-- Rating Modal -->
+  <div id="ratingModal" class="modal" style="display: none;">
+    <div class="modal-content" style="max-width: 500px;">
+      <div class="modal-header">
+        <h2 id="ratingModalTitle">Rate & Review This Movie</h2>
+        <button onclick="closeRatingModal()" class="close-btn">&times;</button>
+      </div>
+      <div class="modal-body">
+        <div style="margin-bottom: 1.5rem;">
+          <label for="ratingInput" style="display: block; margin-bottom: 0.5rem; font-weight: 600;">
+            Your Rating (1-10)
+          </label>
+          <input 
+            type="number" 
+            id="ratingInput" 
+            min="1" 
+            max="10" 
+            step="0.5"
+            placeholder="Enter rating (e.g., 8.5)"
+            style="width: 100%; padding: 0.75rem; border-radius: 0.5rem; border: 1px solid rgba(255,255,255,0.2); background-color: rgba(255,255,255,0.05); color: white; font-size: 1rem;"
+          >
+        </div>
+        <div style="margin-bottom: 1.5rem;">
+          <label for="reviewInput" style="display: block; margin-bottom: 0.5rem; font-weight: 600;">
+            Your Review (Optional)
+          </label>
+          <textarea 
+            id="reviewInput" 
+            rows="5"
+            placeholder="Write your thoughts about this movie..."
+            style="width: 100%; padding: 0.75rem; border-radius: 0.5rem; border: 1px solid rgba(255,255,255,0.2); background-color: rgba(255,255,255,0.05); color: white; font-size: 1rem; resize: vertical;"
+          ></textarea>
+        </div>
+        <div style="display: flex; gap: 1rem;">
+          <button onclick="submitRating()" class="btn btn-primary" style="flex: 1; padding: 0.75rem;">
+            Save Rating & Review
+          </button>
+          <button onclick="closeRatingModal()" class="btn clear-btn-main" style="flex: 1; padding: 0.75rem;">
+            Cancel
+          </button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <script src="app.js"></script>
+</body>
+</html>

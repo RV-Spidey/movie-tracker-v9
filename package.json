@@ -1,0 +1,48 @@
+{
+  "name": "movie-tracker",
+  "version": "1.0.0",
+  "description": "A web application to track movies using The Movie Database (TMDB) API with personal ratings and reviews",
+  "main": "server.js",
+  "scripts": {
+    "start": "node server.js",
+    "dev": "node server.js",
+    "build": "echo 'No build step required'",
+    "test": "echo \"Error: no test specified\" && exit 1"
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/RV-Spidey/movie-tracker.git"
+  },
+  "keywords": [
+    "movies",
+    "tracker",
+    "tmdb",
+    "database",
+    "express",
+    "mysql"
+  ],
+  "author": "",
+  "license": "ISC",
+  "bugs": {
+    "url": "https://github.com/RV-Spidey/movie-tracker/issues"
+  },
+  "homepage": "https://github.com/RV-Spidey/movie-tracker#readme",
+  "engines": {
+    "node": ">=14.0.0",
+    "npm": ">=6.0.0"
+  },
+  "dependencies": {
+    "@types/memoizee": "^0.4.12",
+    "axios": "^1.12.0",
+    "bcrypt": "^6.0.0",
+    "connect-pg-simple": "^10.0.0",
+    "dotenv": "^17.2.2",
+    "express": "^5.1.0",
+    "express-session": "^1.18.2",
+    "memoizee": "^0.4.17",
+    "openid-client": "^6.8.0",
+    "passport": "^0.7.0",
+    "passport-local": "^1.0.0",
+    "pg": "^8.13.1"
+  }
+}

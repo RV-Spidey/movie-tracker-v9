@@ -1,0 +1,72 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Movie Tracker — Watched</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700;800&display=swap" rel="stylesheet">
+  <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body class="min-h-screen">
+
+  <!-- Navbar -->
+  <header>
+    <div class="header-container">
+      <a href="index.html" class="brand-link">
+        <span class="brand-icon">
+          <i class="fa-solid fa-film" aria-hidden="true"></i>
+        </span>
+        <span class="brand-text">Movie Tracker</span>
+      </a>
+       <span class="visually-hidden">Navigate to the watched movies page</span>
+      <nav>
+        <a href="index.html" class="nav-btn">Home</a>
+        <a href="watchlist.html" class="nav-btn">Watchlist</a>
+        <a href="watched.html" class="nav-btn active">Watched</a>
+        <div id="authButtons">
+          <a href="login.html" class="nav-btn" id="loginBtn">Login</a>
+          <a href="register.html" class="nav-btn" id="registerBtn">Register</a>
+          <button class="nav-btn" id="logoutBtn" style="display: none;">Logout</button>
+        </div>
+      </nav>
+    </div>
+  </header>
+
+  <!-- Watched Content -->
+  <main>
+    <div class="list-header">
+      <div class="list-header-left">
+        <h2>Watched Movies</h2>
+        <div class="sort-controls">
+          <label for="watchedSort" class="sort-label">Sort by:</label>
+          <select id="watchedSort" class="sort-select">
+            <option value="created_at-desc">Date Added (Newest)</option>
+            <option value="created_at-asc">Date Added (Oldest)</option>
+            <option value="title-asc">Title (A-Z)</option>
+            <option value="title-desc">Title (Z-A)</option>
+            <option value="release_date-desc">Release Date (Newest)</option>
+            <option value="release_date-asc">Release Date (Oldest)</option>
+            <option value="user_rating-desc">My Rating (Highest)</option>
+            <option value="user_rating-asc">My Rating (Lowest)</option>
+            <option value="no_of_times_watched-desc">Times Watched (Most)</option>
+            <option value="no_of_times_watched-asc">Times Watched (Least)</option>
+          </select>
+        </div>
+      </div>
+      <button id="clearWatched" class="clear-btn-main">
+        <i class="fa-regular fa-trash-can mr-2" aria-hidden="true"></i>
+  <span class="visually-hidden">Clear Watched Movies</span>
+   Clear all
+      </button>
+    </div>
+    <section id="watchedGrid" class="results-grid" aria-live="polite"></section>
+    <div id="emptyWatched" class="empty-state hidden">You haven’t watched any movies yet.</div>
+     <footer aria-label="Page Footer">
+       <p>&copy; 2025 Movie Tracker. All rights reserved.</p>
+   </footer>
+  </main>
+
+  <script src="app.js"></script>
+</body>
+</html>
